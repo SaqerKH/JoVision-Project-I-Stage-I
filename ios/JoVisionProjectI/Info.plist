@@ -34,8 +34,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<key>NSCameraUsageDescription</key>
+    <string>JoVision uses the camera to take photos that you can save.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>JoVision uses your location to show your position, altitude and speed.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

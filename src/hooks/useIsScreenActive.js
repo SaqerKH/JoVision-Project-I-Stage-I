@@ -5,7 +5,7 @@ import { AppState } from 'react-native';
 export function useIsScreenActive() {
   const isFocused = useIsFocused();
   const [isInForeground, setIsInForeground] = useState(
-    AppState.currentState !== 'background',
+    AppState.currentState === 'active',
   );
 
   useEffect(() => {

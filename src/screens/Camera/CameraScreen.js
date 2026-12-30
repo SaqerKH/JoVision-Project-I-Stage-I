@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Linking, StyleSheet } from 'react-native';
-import { Camera, useCameraPermission } from 'react-native-vision-camera';
+import { Linking } from 'react-native';
+import { useCameraPermission } from 'react-native-vision-camera';
 import { StatusMessage } from '../../components/StatusMessage';
 import { useIsScreenActive } from '../../hooks/useIsScreenActive';
+import { CameraView } from './CameraView';
 
 export function CameraScreen() {
   const isActive = useIsScreenActive();
@@ -43,18 +44,5 @@ export function CameraScreen() {
     );
   }
 
-  return (
-    <Camera
-      style={styles.camera}
-      device="back"
-      isActive={isActive}
-      onError={setError}
-    />
-  );
+  return <CameraView isActive={isActive} onError={setError} />;
 }
-
-const styles = StyleSheet.create({
-  camera: {
-    flex: 1,
-  },
-});

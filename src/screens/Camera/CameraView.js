@@ -1,26 +1,47 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { Camera, usePhotoOutput } from 'react-native-vision-camera';
+import {
+  deleteLeftoverPhotos,
+  discardPhoto,
+  savePhoto,
+} from '../../services/mediaStorage';
 import { PhotoReview } from './PhotoReview';
 
 export function CameraView({ isActive, onError }) {
   const photoOutput = usePhotoOutput({ containerFormat: 'jpeg' });
-  const [isCapturing, setIsCapturing] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
   const [photoPath, setPhotoPath] = useState(null);
 
-  async function takePhoto() {
-    setIsCapturing(true);
+  useEffect(() => {
+    deleteLeftoverPhotos().catch(error => {
+      console.warn('Could not delete leftover photos', error);
+    });
+  }, []);
+
+  async function run(action, errorTitle) {
+    setIsBusy(true);
     try {
-      const photo = await photoOutput.capturePhotoToFile({}, {});
-      setPhotoPath(photo.filePath);
+      await action();
     } catch (error) {
-      Alert.alert('Could not take the photo', error.message);
+      Alert.alert(errorTitle, error.message);
     } finally {
-      setIsCapturing(false);
+      setIsBusy(false);
     }
   }
 
-  function closeReview() {
+  async function takePhoto() {
+    const photo = await photoOutput.capturePhotoToFile({}, {});
+    setPhotoPath(photo.filePath);
+  }
+
+  async function save() {
+    await savePhoto(photoPath);
+    setPhotoPath(null);
+  }
+
+  async function discard() {
+    await discardPhoto(photoPath);
     setPhotoPath(null);
   }
 
@@ -34,17 +55,18 @@ export function CameraView({ isActive, onError }) {
         onError={onError}
       />
       <Pressable
-        style={[styles.captureButton, isCapturing && styles.disabled]}
-        disabled={isCapturing}
-        onPress={takePhoto}
+        style={[styles.captureButton, isBusy && styles.disabled]}
+        disabled={isBusy}
+        onPress={() => run(takePhoto, 'Could not take the photo')}
         accessibilityRole="button"
         accessibilityLabel="Take photo"
       />
       {photoPath && (
         <PhotoReview
           path={photoPath}
-          onSave={closeReview}
-          onDiscard={closeReview}
+          disabled={isBusy}
+          onSave={() => run(save, 'Could not save the photo')}
+          onDiscard={() => run(discard, 'Could not delete the photo')}
         />
       )}
     </View>

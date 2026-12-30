@@ -1,6 +1,6 @@
 import { Button, Image, StyleSheet, View } from 'react-native';
 
-export function PhotoReview({ path, onSave, onDiscard }) {
+export function PhotoReview({ path, disabled, onSave, onDiscard }) {
   return (
     <View style={styles.container}>
       <Image
@@ -9,8 +9,13 @@ export function PhotoReview({ path, onSave, onDiscard }) {
         resizeMode="cover"
       />
       <View style={styles.actions}>
-        <Button title="Discard" color="#c62828" onPress={onDiscard} />
-        <Button title="Save" onPress={onSave} />
+        <Button
+          title="Discard"
+          color="#c62828"
+          disabled={disabled}
+          onPress={onDiscard}
+        />
+        <Button title="Save" disabled={disabled} onPress={onSave} />
       </View>
     </View>
   );

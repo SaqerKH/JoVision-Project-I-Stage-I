@@ -18,6 +18,19 @@ export async function savePhoto(temporaryPath) {
   await moveFile(temporaryPath, `${MEDIA_FOLDER}/${createFileName('jpg')}`);
 }
 
+export async function listPhotos() {
+  await mkdir(MEDIA_FOLDER);
+  const files = await readDir(MEDIA_FOLDER);
+
+  return files
+    .filter(file => file.isFile())
+    .sort((a, b) => b.mtime - a.mtime)
+    .map(file => ({
+      name: file.name,
+      uri: `file://${MEDIA_FOLDER}/${encodeURIComponent(file.name)}`,
+    }));
+}
+
 export async function discardPhoto(temporaryPath) {
   if (await exists(temporaryPath)) {
     await unlink(temporaryPath);

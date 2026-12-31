@@ -1,9 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { useIsScreenActive } from '../../hooks/useIsScreenActive';
+import { LocationSection } from './LocationSection';
 
 export function SensorsScreen() {
+  const isActive = useIsScreenActive();
+
   return (
     <View style={styles.container}>
-      <Text>Sensors screen</Text>
+      <LocationSection isActive={isActive} />
     </View>
   );
 }
@@ -11,7 +15,5 @@ export function SensorsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

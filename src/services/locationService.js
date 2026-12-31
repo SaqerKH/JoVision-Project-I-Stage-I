@@ -48,3 +48,21 @@ export async function requestLocationPermission() {
     ? 'blocked'
     : 'denied';
 }
+
+export function watchLocation({ isPrecise, onLocation, onError }) {
+  const watchId = Geolocation.watchPosition(
+    ({ coords, timestamp }) => {
+      onLocation({
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+        altitude: coords.altitude,
+        speed: coords.speed >= 0 ? coords.speed : null,
+        timestamp,
+      });
+    },
+    onError,
+    { enableHighAccuracy: isPrecise, distanceFilter: 0 },
+  );
+
+  return () => Geolocation.clearWatch(watchId);
+}
